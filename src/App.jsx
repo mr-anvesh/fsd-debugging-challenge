@@ -1,12 +1,17 @@
 import { useState, useRef, useEffect } from 'react'
 import './App.css'
+import laptopImg from './assets/laptop.jpeg'
+import headphonesImg from './assets/headphone.jpeg'
+import tshirtImg from './assets/t-shirt.avif'
+import shoesImg from './assets/shoes.avif'
+import coffeeMugImg from './assets/coffee-mug.jpeg'
 
 const products = [
-  { id: 1, name: "Laptop", category: "Electronics", price: 60000 },
-  { id: 2, name: "Headphones", category: "Electronics", price: 2000 },
-  { id: 3, name: "T-shirt", category: "Clothing", price: 800 },
-  { id: 4, name: "Shoes", category: "Clothing", price: 2500 },
-  { id: 5, name: "Coffee Mug", category: "Home", price: 300 }
+  { id: 1, name: "Laptop", category: "Electronics", price: 60000, image: laptopImg },
+  { id: 2, name: "Headphones", category: "Electronics", price: 2000, image: headphonesImg },
+  { id: 3, name: "T-shirt", category: "Clothing", price: 800, image: tshirtImg },
+  { id: 4, name: "Shoes", category: "Clothing", price: 2500, image: shoesImg },
+  { id: 5, name: "Coffee Mug", category: "Home", price: 300, image: coffeeMugImg }
 ]
 
 const categories = ["All", "Electronics", "Clothing", "Home"]
@@ -14,6 +19,7 @@ const categories = ["All", "Electronics", "Clothing", "Home"]
 function ProductCard({ product }) {
   return (
     <article className="product-card">
+      <img src={product.image} alt={product.name} className="product-image" />
       <h3>{product.name}</h3>
       <p>{product.category}</p>
       <strong>₹{product.price.toLocaleString('en-IN')}</strong>

@@ -208,6 +208,7 @@
   border: 1px solid #fff;
   border-radius: 10px;
   padding: 20px;
+  overflow: hidden;
   transition: border-color 0.15s, background 0.15s;
   cursor: default;
 }
@@ -215,6 +216,15 @@
 .product-card:hover {
   border-color: #333;
   background: #111;
+}
+
+.product-image {
+  width: calc(100% + 40px);
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px 10px 0 0;
+  margin: -20px -20px 16px -20px;
+  display: block;
 }
 
 .product-card h3 {
